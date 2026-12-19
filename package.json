@@ -1,0 +1,13 @@
+{
+  "name": "sirensvoid-tech",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Reusable components and historical Astra source recovered from SirensVoid",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=22.20.0" },
+  "scripts": {
+    "test": "node --test components/intake/intake-capacity.test.mjs components/publication/comic-publication-policy.test.mjs components/series/story-series-links.test.mjs components/workers/worker-filesystem-health.test.mjs components/review/vip-review-result.test.mjs",
+    "check": "node scripts/check-source.mjs"
+  }
+}

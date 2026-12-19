@@ -1,0 +1,134 @@
+[
+  {
+    "path": "archives/astra-2026-09/src/bounded-optimizer.mjs",
+    "source": "September PC retirement backup: src/bounded-optimizer.mjs",
+    "source_sha256": "e937c05b698c80353a2973b718a4591ef848fa0f80fa10b74ab9b243f4d06a52",
+    "distributed_sha256": "e937c05b698c80353a2973b718a4591ef848fa0f80fa10b74ab9b243f4d06a52"
+  },
+  {
+    "path": "archives/astra-2026-09/src/community-manager.mjs",
+    "source": "September PC retirement backup: src/community-manager.mjs",
+    "source_sha256": "4e1bb82fa92a149c973a068896ab7b28d83db0f2b50abbe549c0d6c3b776f167",
+    "distributed_sha256": "4e1bb82fa92a149c973a068896ab7b28d83db0f2b50abbe549c0d6c3b776f167"
+  },
+  {
+    "path": "archives/astra-2026-09/src/curator.mjs",
+    "source": "September PC retirement backup: src/curator.mjs",
+    "source_sha256": "3434a2254e026fc83ccb54ce084d3b4c93d763bdbbbb5ab7bfa9ce5db3c35a83",
+    "distributed_sha256": "3434a2254e026fc83ccb54ce084d3b4c93d763bdbbbb5ab7bfa9ce5db3c35a83"
+  },
+  {
+    "path": "archives/astra-2026-09/src/discord-bot.mjs",
+    "source": "September PC retirement backup: src/discord-bot.mjs",
+    "source_sha256": "2fb4e91f686424c3cd4d9c1541d4460e46295bc66590db4548f4de3093a3240c",
+    "distributed_sha256": "2fb4e91f686424c3cd4d9c1541d4460e46295bc66590db4548f4de3093a3240c"
+  },
+  {
+    "path": "archives/astra-2026-09/src/full-auto-readiness.mjs",
+    "source": "September PC retirement backup: src/full-auto-readiness.mjs",
+    "source_sha256": "be2e1fc244623cada14f08c510a5c0150a8d891da9019f23726ca4cd1e7548a8",
+    "distributed_sha256": "be2e1fc244623cada14f08c510a5c0150a8d891da9019f23726ca4cd1e7548a8"
+  },
+  {
+    "path": "archives/astra-2026-09/src/growth-ledger.mjs",
+    "source": "September PC retirement backup: src/growth-ledger.mjs",
+    "source_sha256": "e90424e302a49dfabdf4db0d15bd3379d012b5dfec65b35fd96b79e8dca31d10",
+    "distributed_sha256": "e90424e302a49dfabdf4db0d15bd3379d012b5dfec65b35fd96b79e8dca31d10"
+  },
+  {
+    "path": "archives/astra-2026-09/src/outbound-reddit.mjs",
+    "source": "September PC retirement backup: src/outbound-reddit.mjs",
+    "source_sha256": "1445cd9f2973395eaaa0e3a08ffcd7e7985a4d26a27614580851d4dbabbf172c",
+    "distributed_sha256": "1445cd9f2973395eaaa0e3a08ffcd7e7985a4d26a27614580851d4dbabbf172c"
+  },
+  {
+    "path": "archives/astra-2026-09/src/phase4-repost-governance.mjs",
+    "source": "September PC retirement backup: src/phase4-repost-governance.mjs",
+    "source_sha256": "08e0b0cc310a40af268656d0cb0489ed505e28da9e292c66b6c8a99f22c0c718",
+    "distributed_sha256": "08e0b0cc310a40af268656d0cb0489ed505e28da9e292c66b6c8a99f22c0c718"
+  },
+  {
+    "path": "archives/astra-2026-09/src/phase9-operational-assurance.mjs",
+    "source": "September PC retirement backup: src/phase9-operational-assurance.mjs",
+    "source_sha256": "1163053367602b77fd71ebe4acc94cf30592e89bac1c0a9c53f6b7da01af7aaa",
+    "distributed_sha256": "1163053367602b77fd71ebe4acc94cf30592e89bac1c0a9c53f6b7da01af7aaa"
+  },
+  {
+    "path": "archives/astra-2026-09/src/server.mjs",
+    "source": "September PC retirement backup: src/server.mjs",
+    "source_sha256": "1ad36536cd206b5f0bfa0b3bda4102d648d84f8a1b155f5f5ac0063e217ec67f",
+    "distributed_sha256": "adb17240448c17a283bc8c19d876496ee2da876e0d0eb831871007459103a407"
+  },
+  {
+    "path": "archives/astra-2026-09/scripts/visual-media-review.mjs",
+    "source": "September PC retirement backup: scripts/visual-media-review.mjs",
+    "source_sha256": "ffdadf62648ba65a7180483e9030854a47f153f6a14e3b375c8be43bcee840a7",
+    "distributed_sha256": "ffdadf62648ba65a7180483e9030854a47f153f6a14e3b375c8be43bcee840a7"
+  },
+  {
+    "path": "archives/astra-2026-09/scripts/upload-nostr-preview.mjs",
+    "source": "September PC retirement backup: scripts/upload-nostr-preview.mjs",
+    "source_sha256": "a43d6be2f233b8296288f25fd138d17f50e1e1f1c6fbbd3319a7798e322612fe",
+    "distributed_sha256": "9d49ee09f6d9a453bb8bc7b64731bacf36f7dc0de86d825284580cd40ec56545"
+  },
+  {
+    "path": "components/intake/intake-capacity.mjs",
+    "source": "astra-growth-20261011/intake-capacity.mjs",
+    "source_sha256": "1fa10ae76f220195212f587cac6f4e24dca4da75da6460ed580cbbbd1ca5ae57",
+    "distributed_sha256": "1fa10ae76f220195212f587cac6f4e24dca4da75da6460ed580cbbbd1ca5ae57"
+  },
+  {
+    "path": "components/intake/intake-capacity.test.mjs",
+    "source": "astra-growth-20261011/intake-capacity.test.mjs",
+    "source_sha256": "450744778b132b77421627a9cca08d2c8b31198cece28d6ebb20125c5a7e4791",
+    "distributed_sha256": "d4abda10600d6ec99bc0230e4c33841bc05c9e2c1b4ad77fe6066dd528711cbb"
+  },
+  {
+    "path": "components/publication/comic-publication-policy.mjs",
+    "source": "astra-owner-review-20261012/comic-publication-policy.mjs",
+    "source_sha256": "0b842134a4456a195fe23ed6336ac28995ec284ffa0066daadec8ae86e9588a0",
+    "distributed_sha256": "0b842134a4456a195fe23ed6336ac28995ec284ffa0066daadec8ae86e9588a0"
+  },
+  {
+    "path": "components/publication/comic-publication-policy.test.mjs",
+    "source": "astra-owner-review-20261012/comic-publication-policy.test.mjs",
+    "source_sha256": "e4381cf26f031cdf3f3ea3cea003a32ea025579c232914d2ec6826820113ddbf",
+    "distributed_sha256": "e4381cf26f031cdf3f3ea3cea003a32ea025579c232914d2ec6826820113ddbf"
+  },
+  {
+    "path": "components/series/story-series-links.mjs",
+    "source": "astra-owner-review-20261012/story-series-links.mjs",
+    "source_sha256": "a644fc82e846e5421edf0b523f0fc718ea4e4c56ff3459b573e1204af0f71800",
+    "distributed_sha256": "a644fc82e846e5421edf0b523f0fc718ea4e4c56ff3459b573e1204af0f71800"
+  },
+  {
+    "path": "components/series/story-series-links.test.mjs",
+    "source": "astra-owner-review-20261012/story-series-links.test.mjs",
+    "source_sha256": "acd6589d60c2beb341d047b43854fbe57102eb7e6f214ebfc17f96844fd93738",
+    "distributed_sha256": "acd6589d60c2beb341d047b43854fbe57102eb7e6f214ebfc17f96844fd93738"
+  },
+  {
+    "path": "components/workers/worker-filesystem-health.mjs",
+    "source": "astra-recovery-20261021/worker-filesystem-health.mjs",
+    "source_sha256": "6e82caf5dfbec3c71681f990d07cb3bec7626aaf308bfbcbf8a76b2c77b3edf4",
+    "distributed_sha256": "6e82caf5dfbec3c71681f990d07cb3bec7626aaf308bfbcbf8a76b2c77b3edf4"
+  },
+  {
+    "path": "components/workers/worker-filesystem-health.test.mjs",
+    "source": "astra-recovery-20261021/test-health.mjs",
+    "source_sha256": "3fc6c76925b916ca0aaa797156f99043912220e3d7dc37fc0aa91bc2d7de6f6a",
+    "distributed_sha256": "3fc6c76925b916ca0aaa797156f99043912220e3d7dc37fc0aa91bc2d7de6f6a"
+  },
+  {
+    "path": "components/review/vip-review-result.mjs",
+    "source": "vip-pipeline-recovery-20261110/vip-review-result.mjs",
+    "source_sha256": "2c846c691568193cac5f682faea3f23ace5961b44a75a86845a27220f487c2fb",
+    "distributed_sha256": "2c846c691568193cac5f682faea3f23ace5961b44a75a86845a27220f487c2fb"
+  },
+  {
+    "path": "components/review/vip-review-result.test.mjs",
+    "source": "vip-pipeline-recovery-20261110/test-review.mjs",
+    "source_sha256": "54960b50b12287dabae0da3844b103d1ac7d50f73b07bf36940bf30130aac8be",
+    "distributed_sha256": "54960b50b12287dabae0da3844b103d1ac7d50f73b07bf36940bf30130aac8be"
+  }
+]
