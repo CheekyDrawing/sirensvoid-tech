@@ -1,0 +1,30 @@
+--- web/app/api/sirens-vault/route.ts
++++ web/app/api/sirens-vault/route.ts
+@@ -707,7 +707,8 @@
+     // catalogue category. Read it from the current hot snapshot so freshly
+     // ingested native and AI-converted stereo masters are visible immediately.
+     const liveNewestFirstPage = sort === "newest" && !query && offset === 0 && ["all", "latest", "vr", "vip-lounge"].includes(category);
+-    if (view !== "hot" && !interactionSort && !liveNewestFirstPage && ["newest", "oldest"].includes(sort)) {
++    // Private inventory is authoritative on every page; the public index excludes VIP.
++    if (!["vr", "vip-lounge"].includes(category) && view !== "hot" && !interactionSort && !liveNewestFirstPage && ["newest", "oldest"].includes(sort)) {
+       try {
+         const hidden = Array.from(new Set([...excluded, ...repairHiddenIds, ...publicHygiene.hidden])).slice(0, 5000);
+         const railHidden = Array.from(new Set([...hidden, ...publicHygiene.railHidden])).slice(0, 5000);
+@@ -835,7 +836,7 @@
+     // Category previews have their own progressive request. Keep even the
+     // legacy default first-page request cheap: older clients may omit view=hot.
+ 
+-    const snapshotCategoryTotal = category === "all" || category === "latest"
++    const snapshotCategoryTotal = privateLane ? filtered.length : category === "all" || category === "latest"
+       ? Number(snapshot.total || filtered.length)
+       : Number((Array.isArray(snapshot.categories) ? snapshot.categories : [])
+           .find((entry: any) => cleanTag(entry?.slug) === category)?.count || filtered.length);
+@@ -852,7 +853,7 @@
+       offset,
+       take,
+       generatedAt: snapshot.generatedAt || new Date().toISOString(),
+-      limited: true,
++      limited: !privateLane,
+       limitedTo: Number(snapshot.limitedTo || active.length),
+       fullTotal: Number(snapshot.total || active.length),
+       hero: {

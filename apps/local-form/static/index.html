@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Local Form · Image to 3D</title>
+<link rel="icon" href="/static/favicon.svg">
+<link rel="stylesheet" href="/static/style.css">
+<script type="importmap">{"imports":{"three":"/static/vendor/three.module.js","three/addons/":"/static/vendor/"}}</script>
+</head>
+<body>
+<header>
+<a class="brand" href="/">◈ <b>LOCAL FORM</b>
+</a>
+<span class="tag">YOUR IMAGES. YOUR MACHINE.</span>
+<span id="health" class="pill">Checking local engine…</span>
+</header>
+<main>
+<section class="intro">
+<div>
+<span class="eyebrow">IMAGE → SOLID FORM</span>
+<h1>Give your image<br>a third dimension.</h1>
+<p>A private workshop for turning one image into a model you can inspect, refine and print.</p>
+</div>
+<div class="intro-note">
+<span class="dot">
+</span>LOCAL GENERATION<p>Local AI · NVIDIA CUDA<br>No credits. No image uploads to a service.</p>
+</div>
+</section>
+<div class="workspace">
+<aside class="panel">
+<h2>
+<span class="number">01</span> Create a model</h2>
+<form id="form">
+<label>Generation engine<select id="engine" name="engine">
+<option value="triposr">TripoSR · quick prototype</option>
+<option value="triposg" disabled>TripoSG · detailed shape</option>
+</select>
+</label>
+<p class="hint" id="engineHint">Fast reconstruction for trying shapes. Inspect surfaces before printing.</p>
+<label id="drop" class="drop">
+<input type="file" id="image" name="image" accept="image/png,image/jpeg,image/webp" required>
+<img id="inputPreview" hidden alt="Selected input">
+<span id="dropText">
+<strong>＋</strong>Drop your image here<small>or click to browse · PNG, JPG, WebP</small>
+</span>
+</label>
+<p class="hint">Use one whole object, a clear silhouette and a simple background. A three-quarter view usually gives the model more shape information.</p>
+<label>Geometry detail<select name="resolution">
+<option value="128">Draft · fast shape check</option>
+<option value="256" selected>Standard · recommended first</option>
+<option value="384">Fine sampling · slower, experimental</option>
+</select>
+</label>
+<p class="hint">Higher sampling refines the mesh; it cannot recover details absent from the AI prediction.</p>
+<label>Longest dimension <div class="unit">
+<input name="size_mm" type="number" min="10" max="1000" value="100" required>
+<span>mm</span>
+</div>
+</label>
+<label class="check">
+<input type="checkbox" name="remove_bg" checked> Remove background automatically</label>
+<label class="check">
+<input type="checkbox" name="largest"> Keep only the largest piece</label>
+<p class="hint">Keeping only one piece can remove intended separate parts.</p>
+<button type="submit" id="generate">Generate locally <span>↗</span>
+</button>
+<p id="message" role="status">
+</p>
+</form>
+<section id="activity" class="activity" hidden aria-label="Generation progress" aria-live="polite">
+<div class="activity-top"><strong id="activityTitle">Generating your model</strong><span id="activityPercent"></span></div>
+<p id="activityName"></p>
+<progress id="generationProgress" max="100" value="0" aria-label="Overall stage progress"></progress>
+<p id="activityStage"></p>
+<div class="activity-meta"><span id="activityElapsed"></span><span id="activityHeartbeat"></span></div>
+<p id="activityHistory" class="hint"></p>
+<small>Overall percentage is a stage-based estimate. Step and mesh percentages come from the worker.</small>
+</section>
+</aside>
+<section class="panel preview">
+<div class="preview-head">
+<h2>
+<span class="number">02</span> Inspect the shape</h2>
+<div class="modes">
+<button id="clay" class="active" type="button">Clay</button>
+<button id="color" type="button">Colour</button>
+<button id="wire" type="button">Wire</button>
+</div>
+</div>
+<p id="materialNote" class="material-note" hidden></p>
+<div id="viewer">
+<div id="empty">
+<div class="cube">◇</div>
+<h3>Your next object starts here.</h3>
+<p>Generate a model or open one from your gallery.</p>
+<progress id="viewerProgress" max="100" value="0" hidden aria-label="Generation stage progress"></progress>
+</div>
+</div>
+<div class="viewer-foot">
+<span>Drag to orbit · Scroll to zoom · Right-drag to pan</span>
+<button id="reset" type="button">Reset view ⟳</button>
+</div>
+<div id="result" hidden>
+<div id="quality">
+</div>
+<div id="metrics">
+</div>
+<div id="exports">
+</div>
+<button id="singlePiece" type="button">Save a copy with only the main piece</button>
+<p class="hint">STL and OBJ dimensions are in millimetres. GLB uses metres. Check scale, orientation, wall thickness and supports in your slicer before printing.</p>
+</div>
+</section>
+</div>
+<section class="gallery">
+<div class="gallery-head">
+<h2>Your workshop</h2>
+<span id="count">0 models</span>
+</div>
+<div id="jobs">
+</div>
+</section>
+<footer>Runs on this PC · Outputs saved on D: · Single-image reconstruction estimates unseen surfaces.</footer>
+</main>
+<script type="module" src="/static/viewer.js">
+</script>
+<script src="/static/activity.js"></script>
+<script src="/static/app.js">
+</script>
+</body>
+</html>

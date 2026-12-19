@@ -1,0 +1,433 @@
+{
+  "scope": "Literal relative, application-alias and old absolute imports preserved in historical source; this is a recovery inventory, not a complete install manifest.",
+  "imports": [
+    {
+      "file": "archives/account-lifecycle/accountDeletionLifecycle.ts",
+      "import": "@/lib/prisma"
+    },
+    {
+      "file": "archives/account-lifecycle/accountDeletionLifecycle.ts",
+      "import": "@/lib/vaultSearchIndex"
+    },
+    {
+      "file": "archives/account-lifecycle/accountDeletionLifecycle.ts",
+      "import": "@/lib/accountDeletionVisibility"
+    },
+    {
+      "file": "archives/account-lifecycle/accountDeletionVisibility.ts",
+      "import": "@/lib/fileTransaction"
+    },
+    {
+      "file": "archives/account-lifecycle/delete-request.ts",
+      "import": "@/lib/auth"
+    },
+    {
+      "file": "archives/account-lifecycle/delete-request.ts",
+      "import": "@/lib/requestSecurity"
+    },
+    {
+      "file": "archives/account-lifecycle/delete-request.ts",
+      "import": "@/lib/accountDeletionLifecycle"
+    },
+    {
+      "file": "archives/account-lifecycle/media-file.ts",
+      "import": "@/lib/area-chat-store.mjs"
+    },
+    {
+      "file": "archives/account-lifecycle/media-file.ts",
+      "import": "@/lib/vipAreaChat"
+    },
+    {
+      "file": "archives/account-lifecycle/media-file.ts",
+      "import": "@/lib/prisma"
+    },
+    {
+      "file": "archives/account-lifecycle/media-file.ts",
+      "import": "@/lib/cdnPolicy"
+    },
+    {
+      "file": "archives/account-lifecycle/media-file.ts",
+      "import": "@/lib/media-sign"
+    },
+    {
+      "file": "archives/account-lifecycle/media-file.ts",
+      "import": "@/lib/mediaWatermark"
+    },
+    {
+      "file": "archives/account-lifecycle/media-file.ts",
+      "import": "@/lib/ageGate"
+    },
+    {
+      "file": "archives/account-lifecycle/media-file.ts",
+      "import": "@/lib/sirensVaultFastIndex"
+    },
+    {
+      "file": "archives/account-lifecycle/media-file.ts",
+      "import": "@/lib/vipAccess"
+    },
+    {
+      "file": "archives/account-lifecycle/media-file.ts",
+      "import": "@/lib/vipMediaPolicy"
+    },
+    {
+      "file": "archives/account-lifecycle/media-file.ts",
+      "import": "@/lib/accountDeletionVisibility"
+    },
+    {
+      "file": "archives/account-lifecycle/public-profile.tsx",
+      "import": "@/components/VerifiedBadge"
+    },
+    {
+      "file": "archives/account-lifecycle/public-profile.tsx",
+      "import": "@/lib/expCosmeticStyles"
+    },
+    {
+      "file": "archives/account-lifecycle/public-profile.tsx",
+      "import": "@/lib/expCosmeticStyles"
+    },
+    {
+      "file": "archives/account-lifecycle/public-profile.tsx",
+      "import": "@/components/ChatAppHomeBar"
+    },
+    {
+      "file": "archives/account-lifecycle/public-profile.tsx",
+      "import": "@/components/media/CaptionedVideo"
+    },
+    {
+      "file": "archives/account-lifecycle/public-profile.tsx",
+      "import": "@/components/ProfileActionsClient"
+    },
+    {
+      "file": "archives/account-lifecycle/public-profile.tsx",
+      "import": "@/lib/creatorProAccess"
+    },
+    {
+      "file": "archives/account-lifecycle/public-profile.tsx",
+      "import": "@/lib/prisma"
+    },
+    {
+      "file": "archives/account-lifecycle/public-profile.tsx",
+      "import": "@/lib/profileSocialLinks"
+    },
+    {
+      "file": "archives/account-lifecycle/public-profile.tsx",
+      "import": "@/lib/session"
+    },
+    {
+      "file": "archives/account-lifecycle/public-profile.tsx",
+      "import": "@/lib/voidTitles"
+    },
+    {
+      "file": "archives/account-lifecycle/public-profile.tsx",
+      "import": "@/lib/expCosmetics"
+    },
+    {
+      "file": "archives/account-lifecycle/public-profile.tsx",
+      "import": "@/lib/notify"
+    },
+    {
+      "file": "archives/account-lifecycle/public-profile.tsx",
+      "import": "@/lib/expCosmeticStyles"
+    },
+    {
+      "file": "archives/account-lifecycle/public-profile.tsx",
+      "import": "@/components/ArtistProgramme"
+    },
+    {
+      "file": "archives/account-lifecycle/public-profile.tsx",
+      "import": "@/lib/profilePostedContent"
+    },
+    {
+      "file": "archives/account-lifecycle/public-profile.tsx",
+      "import": "@/lib/liteVaultPosts"
+    },
+    {
+      "file": "archives/account-lifecycle/public-socials.ts",
+      "import": "@/lib/prisma"
+    },
+    {
+      "file": "archives/account-lifecycle/session.ts",
+      "import": "@/lib/prisma"
+    },
+    {
+      "file": "archives/account-lifecycle/session.ts",
+      "import": "@/lib/accountDeletionVisibility"
+    },
+    {
+      "file": "archives/account-lifecycle/session.ts",
+      "import": "@/lib/accountDeletionLifecycle"
+    },
+    {
+      "file": "archives/account-lifecycle/sirensVaultFastIndex.ts",
+      "import": "@/lib/accountDeletionVisibility"
+    },
+    {
+      "file": "archives/account-lifecycle/sirensVaultFastIndex.ts",
+      "import": "./vipInventory"
+    },
+    {
+      "file": "archives/account-lifecycle/sirensVaultFastIndex.ts",
+      "import": "@/lib/vaultCatalog"
+    },
+    {
+      "file": "archives/account-lifecycle/sirensVaultIndex.ts",
+      "import": "@/lib/sirensVaultFastIndex"
+    },
+    {
+      "file": "archives/account-lifecycle/sirensVaultIndex.ts",
+      "import": "@/lib/svSourceScrub"
+    },
+    {
+      "file": "archives/account-lifecycle/sirensVaultIndex.ts",
+      "import": "@/lib/vaultCatalog"
+    },
+    {
+      "file": "archives/account-lifecycle/sirensVaultIndex.ts",
+      "import": "@/lib/adultTaxonomy"
+    },
+    {
+      "file": "archives/account-lifecycle/sirensVaultIndex.ts",
+      "import": "@/lib/vaultMemberIdentity"
+    },
+    {
+      "file": "archives/account-lifecycle/sirensVaultIndex.ts",
+      "import": "@/lib/accountDeletionVisibility"
+    },
+    {
+      "file": "archives/account-lifecycle/sql-test.ts",
+      "import": "/var/www/sirensvoid/web/lib/prisma"
+    },
+    {
+      "file": "archives/account-lifecycle/sv-account-erasure.ts",
+      "import": "./lib/prisma"
+    },
+    {
+      "file": "archives/account-lifecycle/sv-account-erasure.ts",
+      "import": "./lib/fileTransaction"
+    },
+    {
+      "file": "archives/account-lifecycle/sv-account-erasure.ts",
+      "import": "./lib/sirensVaultIndex"
+    },
+    {
+      "file": "archives/account-lifecycle/sv-account-erasure.ts",
+      "import": "./lib/vaultSearchIndex"
+    },
+    {
+      "file": "archives/account-lifecycle/sv-account-erasure.ts",
+      "import": "./lib/accountErasureStores"
+    },
+    {
+      "file": "archives/account-lifecycle/sv-account-lifecycle-worker.ts",
+      "import": "./lib/prisma"
+    },
+    {
+      "file": "archives/account-lifecycle/sv-account-lifecycle-worker.ts",
+      "import": "./lib/accountDeletionLifecycle"
+    },
+    {
+      "file": "archives/account-lifecycle/sv-account-lifecycle-worker.ts",
+      "import": "./lib/supportStore"
+    },
+    {
+      "file": "archives/account-lifecycle/sv-account-lifecycle-worker.ts",
+      "import": "./lib/supportWorkflow"
+    },
+    {
+      "file": "archives/account-lifecycle/sv-account-lifecycle-worker.ts",
+      "import": "./lib/fileTransaction"
+    },
+    {
+      "file": "archives/account-lifecycle/sv-support-worker.ts",
+      "import": "./lib/supportWorkflow"
+    },
+    {
+      "file": "archives/account-lifecycle/sv-support-worker.ts",
+      "import": "./lib/prisma"
+    },
+    {
+      "file": "archives/account-lifecycle/sv-support-worker.ts",
+      "import": "./lib/supportStore"
+    },
+    {
+      "file": "archives/account-lifecycle/sv-support-worker.ts",
+      "import": "./lib/fileTransaction"
+    },
+    {
+      "file": "archives/account-lifecycle/vaultSearchIndex.ts",
+      "import": "@/lib/accountDeletionVisibility"
+    },
+    {
+      "file": "archives/account-lifecycle/vaultSearchIndex.ts",
+      "import": "@/lib/vaultCatalog"
+    },
+    {
+      "file": "archives/account-lifecycle/vaultSearchIndex.ts",
+      "import": "@/lib/adultTaxonomy"
+    },
+    {
+      "file": "archives/account-lifecycle/vaultSearchIndex.ts",
+      "import": "@/lib/vaultArtistEvidence"
+    },
+    {
+      "file": "archives/account-lifecycle/verify-code.ts",
+      "import": "@/lib/abuseBlocks"
+    },
+    {
+      "file": "archives/account-lifecycle/verify-code.ts",
+      "import": "@/lib/prisma"
+    },
+    {
+      "file": "archives/account-lifecycle/verify-code.ts",
+      "import": "@/lib/session"
+    },
+    {
+      "file": "archives/account-lifecycle/verify-code.ts",
+      "import": "@/lib/accountDeletionLifecycle"
+    },
+    {
+      "file": "archives/account-lifecycle/verify-code.ts",
+      "import": "@/lib/requestSecurity"
+    },
+    {
+      "file": "archives/account-lifecycle/verify-code.ts",
+      "import": "@/lib/serviceAccounts"
+    },
+    {
+      "file": "archives/account-lifecycle/verify-code.ts",
+      "import": "@/lib/campaignAttribution"
+    },
+    {
+      "file": "archives/account-lifecycle/verify-code.ts",
+      "import": "@/lib/registrationAnalytics"
+    },
+    {
+      "file": "archives/account-lifecycle/verify-code.ts",
+      "import": "@/lib/magicLogin"
+    },
+    {
+      "file": "archives/account-lifecycle/verify-code.ts",
+      "import": "@/lib/ageGate"
+    },
+    {
+      "file": "archives/account-lifecycle/verify-code.ts",
+      "import": "@/lib/emailMarketing"
+    },
+    {
+      "file": "archives/account-lifecycle/verify-code.ts",
+      "import": "@/lib/emailMarketingConsent"
+    },
+    {
+      "file": "archives/astra-2026-09/src/curator.mjs",
+      "import": "./phase4-repost-governance.mjs"
+    },
+    {
+      "file": "archives/astra-2026-09/src/server.mjs",
+      "import": "./curator.mjs"
+    },
+    {
+      "file": "archives/astra-2026-09/src/server.mjs",
+      "import": "./community-manager.mjs"
+    },
+    {
+      "file": "archives/astra-2026-09/src/server.mjs",
+      "import": "./outbound-reddit.mjs"
+    },
+    {
+      "file": "archives/astra-2026-09/src/server.mjs",
+      "import": "./growth-ledger.mjs"
+    },
+    {
+      "file": "archives/astra-2026-09/src/server.mjs",
+      "import": "./bounded-optimizer.mjs"
+    },
+    {
+      "file": "archives/astra-2026-09/src/server.mjs",
+      "import": "./phase4-repost-governance.mjs"
+    },
+    {
+      "file": "archives/astra-2026-09/src/server.mjs",
+      "import": "./full-auto-readiness.mjs"
+    },
+    {
+      "file": "archives/astra-2026-09/src/server.mjs",
+      "import": "./phase9-operational-assurance.mjs"
+    },
+    {
+      "file": "archives/astra-2026-09/src/server.mjs",
+      "import": "./discord-bot.mjs"
+    },
+    {
+      "file": "archives/catalogue-integrity/backfill-ledger.ts",
+      "import": "./lib/prisma"
+    },
+    {
+      "file": "archives/catalogue-integrity/backfill-ledger.ts",
+      "import": "./publicationIdentity-integrity-20261011"
+    },
+    {
+      "file": "archives/catalogue-integrity/creatorStore.ts",
+      "import": "@/lib/adminMediaFiles"
+    },
+    {
+      "file": "archives/catalogue-integrity/creatorStore.ts",
+      "import": "@/lib/contentTitle"
+    },
+    {
+      "file": "archives/catalogue-integrity/creatorStore.ts",
+      "import": "@/lib/publicCatalog"
+    },
+    {
+      "file": "archives/catalogue-integrity/creatorStore.ts",
+      "import": "@/lib/fileTransaction"
+    },
+    {
+      "file": "archives/catalogue-integrity/creatorStore.ts",
+      "import": "@/lib/publicationIdentity"
+    },
+    {
+      "file": "archives/catalogue-integrity/integrity.test.ts",
+      "import": "./lib/fileTransaction.ts"
+    },
+    {
+      "file": "archives/catalogue-integrity/integrity.test.ts",
+      "import": "./lib/publicationIdentity.ts"
+    },
+    {
+      "file": "archives/catalogue-integrity/integrity.test.ts",
+      "import": "./lib/creatorStore.ts"
+    },
+    {
+      "file": "archives/catalogue-integrity/metadata.test.ts",
+      "import": "./lib/vaultSearchIndex"
+    },
+    {
+      "file": "archives/catalogue-integrity/sirensVaultIndex.ts",
+      "import": "@/lib/sirensVaultFastIndex"
+    },
+    {
+      "file": "archives/catalogue-integrity/sirensVaultIndex.ts",
+      "import": "@/lib/svSourceScrub"
+    },
+    {
+      "file": "archives/catalogue-integrity/sirensVaultIndex.ts",
+      "import": "@/lib/vaultCatalog"
+    },
+    {
+      "file": "archives/catalogue-integrity/sirensVaultIndex.ts",
+      "import": "@/lib/adultTaxonomy"
+    },
+    {
+      "file": "archives/catalogue-integrity/storyPublication.ts",
+      "import": "@/lib/prisma"
+    },
+    {
+      "file": "archives/catalogue-integrity/storyPublication.ts",
+      "import": "@/lib/publicationIdentity"
+    },
+    {
+      "file": "archives/media-delivery/media-server.mjs",
+      "import": "./web/node_modules/@prisma/client/default.js"
+    }
+  ]
+}

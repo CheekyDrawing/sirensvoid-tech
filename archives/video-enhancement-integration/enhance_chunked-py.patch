@@ -1,0 +1,12 @@
+--- worker/enhance_chunked.py
++++ worker/enhance_chunked.py
+@@ -95,7 +95,8 @@
+         listing.write_text(''.join("file '"+part.name+"'\nduration "+f'{float(Fraction(min(batch_size,total-index*batch_size),1)/fps):.12f}'+"\n" for index,part in enumerate(segments)))
+         output.parent.mkdir(parents=True,exist_ok=True)
+         run(['ffmpeg','-nostdin','-v','error','-y','-f','concat','-safe','1','-i',str(listing),'-i',str(source),
+-            '-map','0:v:0','-map','1:a:0?','-c:v','copy','-c:a','aac','-b:a','192k','-movflags','+faststart','-shortest',str(output)],180)
++            '-map','0:v:0','-map','1:a:0?','-c:v','copy','-c:a','aac','-b:a','192k',
++            '-af','apad','-t',f'{float(Fraction(total,1)/fps):.12f}','-movflags','+faststart',str(output)],180)
+         measured,out_duration=probe(output)
+         if int(measured['width'])!=width*scale or int(measured['height'])!=height*scale or abs(out_duration-duration)>.25 or int(measured.get('nb_frames') or 0)!=total:
+             raise RuntimeError('Enhanced output geometry or duration changed')

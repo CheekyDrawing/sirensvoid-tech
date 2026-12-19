@@ -1,0 +1,9 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert/strict'),ts=require('typescript');const {NextResponse}=require('next/server');
+let calls=0,auth=true,origin=true;const out={};
+vm.runInNewContext(ts.transpileModule(fs.readFileSync(__dirname+'/delete-request.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText,{exports:out,require:n=>n==='next/server'?{NextResponse}:n==='@/lib/auth'?{getSession:async()=>auth?{userId:'fixture-user'}:null}:n==='@/lib/requestSecurity'?{assertTrustedMutationRequest:()=>{if(!origin)throw Error('fixture bad origin')}}:n==='@/lib/accountDeletionLifecycle'?{scheduleAccountDeletion:async()=>{calls++;return {status:'PENDING',deleteAfter:new Date('2099-01-31T00:00:00Z')}}}:require(n),console});
+(async()=>{
+ let response=await out.POST({json:async()=>({})});assert.equal(response.status,400);assert.equal(calls,0);
+ auth=false;response=await out.POST({json:async()=>({confirmDeletion:true,recoveryDays:30})});assert.equal(response.status,401);auth=true;origin=false;response=await out.POST({json:async()=>({confirmDeletion:true,recoveryDays:30})});assert.equal(response.status,403);assert.equal(calls,0);origin=true;
+ response=await out.POST({json:async()=>({confirmDeletion:true,recoveryDays:30})});assert.equal(response.status,200);assert.equal(calls,1);const cookies=response.headers.getSetCookie();assert.equal(cookies.length,14);assert.equal(cookies.filter(c=>c.startsWith('session=')).length,2);assert(cookies.filter(c=>c.startsWith('__Host-')).every(c=>!c.includes('Domain=')));assert(cookies.every(c=>c.includes('Max-Age=0')));
+ console.log('PASS: missing confirmation rejected, auth/origin required, confirmed schedule accepted, host and domain session cookies all expired. Scheduling mocked.');
+})().catch(e=>{console.error(e);process.exitCode=1});

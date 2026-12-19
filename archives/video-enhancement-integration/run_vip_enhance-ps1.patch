@@ -1,0 +1,34 @@
+--- worker/run_vip_enhance.ps1
++++ worker/run_vip_enhance.ps1
+@@ -86,7 +86,7 @@
+       $reviewLane = if ((@($item.tags) -join ' ') -match '(?i)anime|cartoon|3d') {'3d-futa'} else {'real'}
+       $reviewBody = @{id=[string]$item.id;lane=$reviewLane} | ConvertTo-Json -Compress
+       $sourceContentReview = Invoke-RestMethod -Method Post -Uri 'http://127.0.0.1:8899/api/scout/vip-lounge/review-vault' -Headers $astraHeaders -ContentType 'application/json' -Body $reviewBody -TimeoutSec 600
+-      if (-not $sourceContentReview.accepted) { throw 'Source content review rejected' }
++      if (-not $sourceContentReview.accepted) { throw ('Source content review rejected: ' + [string]$sourceContentReview.review.reason) }
+       Publish-VipEnhancementStatus 'enhancing' 'Creating a labelled enhanced copy of the archived original'
+       & scp ("astra@127.0.0.1:/mnt/svbox/sirensvoid/web/storage/vault-media/" + [string]$item.id) $input | Out-Null
+       if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath $input)) { throw 'Private source transfer failed.' }
+@@ -172,6 +172,12 @@
+       Publish-VipEnhancementStatus 'published' 'Certified enhanced copy added to the private VIP Lounge'
+     } catch {
+       $reason = $_.Exception.Message
++      if ($_.ErrorDetails.Message) {
++        try {
++          $apiError = $_.ErrorDetails.Message | ConvertFrom-Json
++          if ($apiError.error) { $reason += ': ' + ([string]$apiError.error).Substring(0,[Math]::Min(400,([string]$apiError.error).Length)) }
++        } catch { } # Keep the original error if the endpoint returned non-JSON.
++      }
+       $category = if ($reason -match 'Source below enhancement floor|Source duration outside|VIP admission rejected|source-preservation comparison|Duplicate source bytes|Source content review rejected|Variable-frame-rate|HDR source|Native VR must') { 'quality-or-eligibility-rejection' } else { 'processing-error' }
+       if ($category -eq 'processing-error') { $processingFailures++ } else { $rejections++ }
+       $failure = [ordered]@{sourceId=[string]$item.id;job=$job;failedAt=(Get-Date).ToUniversalTime().ToString('o');category=$category;reason=$reason}
+@@ -192,7 +198,8 @@
+     }
+   }
+   $status = [ordered]@{ok=($processed -gt 0 -or $processingFailures -eq 0);state='completed';startedAt=$startedAt;completedAt=(Get-Date).ToUniversalTime().ToString('o');powerShellVersion=$PSVersionTable.PSVersion.ToString();processed=$processed;attempted=$attempted;eligible=$candidates.Count;archiveCursor=$intake.cursor;archivePagesScanned=$intake.pagesScanned;qualityRejections=$rejections;processingFailures=$processingFailures;recentErrors=$recentErrors.ToArray()}
+-  Publish-VipEnhancementStatus 'completed' 'Batch finished; eligible archive sources remain queued'
++  if ($status.ok) { Publish-VipEnhancementStatus 'completed' 'Batch finished; eligible archive sources remain queued' }
++  else { $status.state = 'failed'; Publish-VipEnhancementStatus 'failed' 'Batch failed; see worker errors before retrying' }
+   $status | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath (Join-Path $root 'vip-worker-status.json') -Encoding utf8
+   $status | ConvertTo-Json -Depth 6 -Compress
+   if (-not $status.ok) { throw 'VIP processing failed without admitting any films. See vip-worker-status.json and native-process-logs.' }
